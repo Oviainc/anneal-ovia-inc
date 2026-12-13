@@ -1,3 +1,37 @@
+![Ovia Inc — Anneal logo, from the upstream documentation](docs/images/logo.svg)
+
+## Ovia Inc — Anneal fork
+
+This repository is a fork of [google/anneal](https://github.com/google/anneal), held in the Ovia Inc collection as a reference. Modifications by Ovia Inc: this header (Ovia section, Story, and evaluation note), added December 2026. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream authors and contributors; the licence is BSD-2-Clause OR Apache-2.0 OR MIT, at the user's option, as recorded in the upstream repository.
+
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end. This fork sits on the verification shelf of that work, held as the reference for machine checked contracts on unsafe Rust.
+
+### What this is
+
+Anneal is a formal verifier for Rust. It takes three ingredients, a program, a specification of intended behaviour, and a proof that the program conforms to the specification, validates them against each other, and produces a human readable receipt of what has been proven to be correct, what is assumed to be correct, and what is not correct. Its goal is to extend the Rust promise, if it compiles, it works, beyond safe Rust to unsafe code, and beyond memory safety to developer defined contracts, checked mechanically in the same spirit as types. In the current alpha, specifications live out of line in Lean modules, and verification runs as `cargo anneal verify`. The upstream README states plainly that Anneal is alpha quality software in rapid development: a useful oracle for program bugginess, not yet a trustworthy oracle for program correctness. This header repeats that caution in full.
+
+### Story
+
+Most checking in practice stops at the boundary of the type system, and unsafe code lives past that boundary on trust and review alone. Anneal is one of the few projects trying to move the boundary itself: contracts stated formally, proofs checked mechanically, and a receipt that keeps what is proven separate from what is assumed. That separation is the part worth studying for any system that has to show its working, including the proof and records tooling on our own shelf. We forked google/anneal in December 2026 to hold it in the collection, beside the security checkers, as the reference for machine checked contracts on Rust. The code stays upstream work under its recorded licence choice; the fork claims nothing beyond curation, study and reference use, and the upstream alpha caution stands.
+
+### What we evaluate
+
+- The receipt model: proven, assumed and not correct kept separate on one human readable record.
+- The trusted computing base discipline: a small and auditable core, with the audit log as the human review surface.
+- Specifications held in Lean for Rust contracts, and the lowering path from Rust syntax.
+- The boundary treatment for code outside the Rust Abstract Machine, such as FFI and inline assembly, through explicit axioms.
+
+### Version française — section Ovia
+
+Ce dépôt est un fork de [google/anneal](https://github.com/google/anneal), conservé dans la collection Ovia Inc comme référence. Modifications par Ovia Inc : cet en-tête, ajouté en décembre 2026. Le code et le contenu en amont sont par ailleurs inchangés par rapport au point de fork. Tout le crédit du projet revient aux auteurs et contributeurs en amont; la licence est BSD-2-Clause OR Apache-2.0 OR MIT, au choix de l'utilisateur, telle qu'enregistrée dans le dépôt en amont. Le README en amont précise qu'Anneal est un logiciel en phase alpha, en développement rapide, utile comme oracle pour déceler les défauts mais pas encore un oracle de correction digne de confiance; nous répétons cette mise en garde. Nous conservons Anneal, un vérificateur formel pour Rust qui contrôle programmes, spécifications et preuves les uns contre les autres et produit un reçu lisible de ce qui est prouvé, supposé ou incorrect, comme référence pour les contrats vérifiés par machine sur le code unsafe.
+
+### Versión en español — sección Ovia
+
+Este repositorio es un fork de [google/anneal](https://github.com/google/anneal), conservado en la colección de Ovia Inc como referencia. Modificaciones de Ovia Inc: este encabezado, añadido en diciembre de 2026. El código y el contenido originales permanecen por lo demás sin cambios desde el punto de fork. Todo el crédito del proyecto corresponde a los autores y colaboradores originales; la licencia es BSD-2-Clause OR Apache-2.0 OR MIT, a elección del usuario, según consta en el repositorio original. El README original indica que Anneal es software en fase alfa, en desarrollo rápido, útil como oráculo para detectar defectos pero aún no un oráculo de corrección confiable; repetimos esa advertencia. Conservamos Anneal, un verificador formal para Rust que contrasta programas, especificaciones y pruebas entre sí y produce un recibo legible de lo probado, lo supuesto y lo incorrecto, como referencia para contratos verificados por máquina sobre código unsafe.
+
+
+---
+
 # Anneal
 
 **Anneal** is a formal verifier for Rust. As the Rust aphorism goes, if it compiles,
